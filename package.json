@@ -1,0 +1,38 @@
+{
+  "name": "mf-mcp-apps-rsc-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "End-to-end demo loading a Module Federation RSC Service App inside MCP Apps (SEP-1865 sandboxed iframe) for Doubao, ChatGPT, Claude Desktop, and browser hosts.",
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm --filter @demo/rsc-service-producer build && pnpm --filter @demo/mcp-apps-host build",
+    "verify:zero-leak": "pnpm --filter @demo/rsc-service-producer verify:zero-leak",
+    "start": "node scripts/start-all.mjs",
+    "dev": "pnpm run build && node scripts/start-all.mjs",
+    "mcp:stdio": "node packages/mcp-apps-host/bin/mcp-stdio.mjs"
+  },
+  "pnpm": {
+    "overrides": {
+      "@module-federation/bridge-react": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-react@7f19a86",
+      "@module-federation/bridge-shared": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-shared@7f19a86",
+      "@module-federation/enhanced": "https://pkg.pr.new/module-federation/core/@module-federation/enhanced@7f19a86",
+      "@module-federation/error-codes": "https://pkg.pr.new/module-federation/core/@module-federation/error-codes@7f19a86",
+      "@module-federation/managers": "https://pkg.pr.new/module-federation/core/@module-federation/managers@7f19a86",
+      "@module-federation/manifest": "https://pkg.pr.new/module-federation/core/@module-federation/manifest@7f19a86",
+      "@module-federation/rsbuild-plugin": "https://pkg.pr.new/module-federation/core/@module-federation/rsbuild-plugin@7f19a86",
+      "@module-federation/rspack": "https://pkg.pr.new/module-federation/core/@module-federation/rspack@7f19a86",
+      "@module-federation/runtime": "https://pkg.pr.new/module-federation/core/@module-federation/runtime@7f19a86",
+      "@module-federation/runtime-core": "https://pkg.pr.new/module-federation/core/@module-federation/runtime-core@7f19a86",
+      "@module-federation/runtime-tools": "https://pkg.pr.new/module-federation/core/@module-federation/runtime-tools@7f19a86",
+      "@module-federation/sdk": "https://pkg.pr.new/module-federation/core/@module-federation/sdk@7f19a86",
+      "@module-federation/webpack-bundler-runtime": "https://pkg.pr.new/module-federation/core/@module-federation/webpack-bundler-runtime@7f19a86"
+    },
+    "onlyBuiltDependencies": [
+      "@swc/core",
+      "esbuild"
+    ]
+  }
+}

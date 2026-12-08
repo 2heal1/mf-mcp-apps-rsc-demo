@@ -1,0 +1,8 @@
+node_modules
+dist
+dist-client
+dist-server
+dist-shell
+dist-playground
+.DS_Store
+*.log

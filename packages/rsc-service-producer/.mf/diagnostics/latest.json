@@ -1,0 +1,10 @@
+{
+  "latestErrorEvent": {
+    "code": "TYPE-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"/Users/bytedance/.nvm/versions/node/v24.18.1/bin/node /Users/bytedance/outter/mf-mcp-apps-rsc-demo/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/bin/tsc --project /Users/bytedance/outter/mf-mcp-apps-rsc-demo/packages/rsc-service-producer/node_modules/.federation/tsconfig.4bd2ef4cbc6f9a910f0fbfcc8e220af5.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "args": {
+      "cmd": "/Users/bytedance/.nvm/versions/node/v24.18.1/bin/node /Users/bytedance/outter/mf-mcp-apps-rsc-demo/node_modules/.pnpm/typescript@5.9.3/node_modules/typescript/bin/tsc --project /Users/bytedance/outter/mf-mcp-apps-rsc-demo/packages/rsc-service-producer/node_modules/.federation/tsconfig.4bd2ef4cbc6f9a910f0fbfcc8e220af5.json"
+    },
+    "timestamp": 1796649382524
+  }
+}

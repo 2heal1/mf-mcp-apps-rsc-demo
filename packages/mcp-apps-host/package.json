@@ -1,0 +1,31 @@
+{
+  "name": "@demo/mcp-apps-host",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:shell": "esbuild src/shell/mcp-shell.tsx --bundle --minify --format=iife --platform=browser --define:process.env.NODE_ENV='\"production\"' --outfile=dist-shell/shell.js && node scripts/inline-shell-html.mjs",
+    "build:playground": "esbuild src/playground/PlaygroundApp.tsx --bundle --minify --format=iife --platform=browser --define:process.env.NODE_ENV='\"production\"' --outfile=dist-playground/playground.js",
+    "build": "pnpm run build:shell && pnpm run build:playground",
+    "start": "node src/server/http-server.mjs",
+    "stdio": "node bin/mcp-stdio.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/client": "^2.3.1",
+    "@modelcontextprotocol/ext-apps": "2.0.3",
+    "@modelcontextprotocol/server": "2.3.1",
+    "@module-federation/bridge-react": "https://pkg.pr.new/module-federation/core/@module-federation/bridge-react@7f19a86",
+    "@module-federation/enhanced": "https://pkg.pr.new/module-federation/core/@module-federation/enhanced@7f19a86",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router-dom": "^6.28.0",
+    "zod": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.0",
+    "@types/react": "^19.1.6",
+    "@types/react-dom": "^19.1.5",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.8.0"
+  }
+}
