@@ -6,3 +6,4 @@ dist-shell
 dist-playground
 .DS_Store
 *.log
+.mf
